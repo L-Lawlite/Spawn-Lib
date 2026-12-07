@@ -2,6 +2,7 @@ package net.lawliet.spawnlib.spawn.entries;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.lawliet.spawnlib.registries.SpawnPoolEntries;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.Validatable;

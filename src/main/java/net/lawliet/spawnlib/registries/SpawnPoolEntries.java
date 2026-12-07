@@ -1,9 +1,9 @@
-package net.lawliet.spawnlib.spawn.entries;
+package net.lawliet.spawnlib.registries;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.lawliet.spawnlib.SpawnLib;
-import net.lawliet.spawnlib.registries.SpawnTableRegistries;
+import net.lawliet.spawnlib.spawn.entries.SpawnPoolEntryContainer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 

@@ -1,7 +1,7 @@
 package net.lawliet.spawnlib;
 
-import net.lawliet.spawnlib.spawn.entries.SpawnPoolEntries;
-import net.lawliet.spawnlib.spawn.functions.SpawnEntityFunctions;
+import net.lawliet.spawnlib.registries.SpawnPoolEntries;
+import net.lawliet.spawnlib.registries.SpawnEntityFunctions;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;

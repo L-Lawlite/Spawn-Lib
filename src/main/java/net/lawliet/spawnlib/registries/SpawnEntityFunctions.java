@@ -1,9 +1,10 @@
-package net.lawliet.spawnlib.spawn.functions;
+package net.lawliet.spawnlib.registries;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.lawliet.spawnlib.SpawnLib;
-import net.lawliet.spawnlib.registries.SpawnTableRegistries;
+import net.lawliet.spawnlib.spawn.functions.SequenceFunction;
+import net.lawliet.spawnlib.spawn.functions.SpawnEntityFunction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.neoforged.bus.api.IEventBus;

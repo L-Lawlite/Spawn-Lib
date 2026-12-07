@@ -6,7 +6,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.lawliet.spawnlib.registries.SpawnTableRegistries;
 import net.lawliet.spawnlib.spawn.functions.FunctionUserBuilder;
-import net.lawliet.spawnlib.spawn.functions.SpawnEntityFunctions;
+import net.lawliet.spawnlib.registries.SpawnEntityFunctions;
 import net.lawliet.spawnlib.spawn.functions.SpawnEntityFunction;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
