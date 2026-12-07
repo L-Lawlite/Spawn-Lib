@@ -3,8 +3,8 @@ package net.lawliet.spawnlib.spawn.entries;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.lawliet.spawnlib.registries.SpawnPoolEntries;
+import net.lawliet.spawnlib.spawn.SpawnContext;
 import net.minecraft.util.ProblemReporter;
-import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.Validatable;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -39,7 +39,7 @@ public abstract class CompositeEntryBase extends SpawnPoolEntryContainer {
     protected abstract ComposableEntryContainer compose(List<? extends ComposableEntryContainer> entries);
 
     @Override
-    public boolean expand(LootContext context, Consumer<SpawnPoolEntry> output) {
+    public boolean expand(SpawnContext context, Consumer<SpawnPoolEntry> output) {
         return this.canRun(context) && this.composedChildren.expand(context, output);
     }
 

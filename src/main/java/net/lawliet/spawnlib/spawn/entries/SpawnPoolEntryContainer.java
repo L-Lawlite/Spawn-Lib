@@ -3,8 +3,8 @@ package net.lawliet.spawnlib.spawn.entries;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.lawliet.spawnlib.spawn.SpawnContext;
 import net.minecraft.util.Util;
-import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.Validatable;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder;
@@ -17,7 +17,7 @@ import java.util.function.Predicate;
 
 public abstract class SpawnPoolEntryContainer implements ComposableEntryContainer, Validatable {
     protected final List<LootItemCondition> conditions;
-    private final Predicate<LootContext> compositeCondition;
+    private final Predicate<SpawnContext> compositeCondition;
 
     protected SpawnPoolEntryContainer(List<LootItemCondition> conditions) {
         this.conditions = conditions;
@@ -33,7 +33,7 @@ public abstract class SpawnPoolEntryContainer implements ComposableEntryContaine
         Validatable.validate(context, "conditions", this.conditions);
     }
 
-    protected final boolean canRun(LootContext context) {
+    protected final boolean canRun(SpawnContext context) {
         return this.compositeCondition.test(context);
     }
 

@@ -4,8 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.lawliet.spawnlib.registries.SpawnEntityFunctions;
+import net.lawliet.spawnlib.spawn.SpawnContext;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.Validatable;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 
@@ -20,7 +20,7 @@ public class SequenceFunction implements SpawnEntityFunction {
     );
     public static final Codec<SequenceFunction> INLINE_CODEC = SpawnEntityFunctions.TYPED_CODEC.listOf().xmap(SequenceFunction::new, f -> f.functions);
     private final List<SpawnEntityFunction> functions;
-    private final BiFunction<Entity, LootContext, Entity> compositeFunction;
+    private final BiFunction<Entity, SpawnContext, Entity> compositeFunction;
 
     private SequenceFunction(List<SpawnEntityFunction> functions) {
         this.functions = functions;
@@ -32,7 +32,7 @@ public class SequenceFunction implements SpawnEntityFunction {
     }
 
     @Override
-    public Entity apply(Entity entity, LootContext context) {
+    public Entity apply(Entity entity, SpawnContext context) {
         return this.compositeFunction.apply(entity, context);
     }
 

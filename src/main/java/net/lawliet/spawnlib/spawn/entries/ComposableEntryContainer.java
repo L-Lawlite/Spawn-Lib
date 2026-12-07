@@ -1,6 +1,6 @@
 package net.lawliet.spawnlib.spawn.entries;
 
-import net.minecraft.world.level.storage.loot.LootContext;
+import net.lawliet.spawnlib.spawn.SpawnContext;
 
 import java.util.Objects;
 import java.util.function.Consumer;
@@ -10,7 +10,7 @@ public interface ComposableEntryContainer {
     ComposableEntryContainer ALWAYS_FALSE = (context, output) -> false;
     ComposableEntryContainer ALWAYS_TRUE = (context, output) -> true;
 
-    boolean expand(final LootContext context, final Consumer<SpawnPoolEntry> output);
+    boolean expand(final SpawnContext context, final Consumer<SpawnPoolEntry> output);
 
     default ComposableEntryContainer and(ComposableEntryContainer other) {
         Objects.requireNonNull(other);

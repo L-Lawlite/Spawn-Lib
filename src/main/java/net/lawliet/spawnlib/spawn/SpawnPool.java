@@ -8,9 +8,9 @@ import net.lawliet.spawnlib.spawn.entries.SpawnPoolEntryContainer;
 import net.lawliet.spawnlib.spawn.functions.FunctionUserBuilder;
 import net.lawliet.spawnlib.spawn.functions.SpawnEntityFunction;
 import net.lawliet.spawnlib.registries.SpawnEntityFunctions;
+import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.Validatable;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder;
@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.BiFunction;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 public class SpawnPool implements Validatable {
@@ -36,9 +37,9 @@ public class SpawnPool implements Validatable {
     )).apply(i, SpawnPool::new));
     private final List<SpawnPoolEntryContainer> entries;
     private final List<LootItemCondition> conditions;
-    private final Predicate<LootContext> compositeCondition;
+    private final Predicate<SpawnContext> compositeCondition;
     private final List<SpawnEntityFunction> functions;
-    private final BiFunction<Entity, LootContext, Entity> compositeFunction;
+    private final BiFunction<Entity, SpawnContext, Entity> compositeFunction;
     private NumberProvider rolls;
     private NumberProvider bonusRolls;
     private boolean isFrozen = false;
@@ -106,6 +107,17 @@ public class SpawnPool implements Validatable {
     public void setBonusRolls(NumberProvider v) {
         this.checkFrozen();
         this.bonusRolls = v;
+    }
+
+    public void addRandomEntities(Consumer<Entity> consumer, SpawnContext context) {
+        if (this.compositeCondition.test(context)) {
+            Consumer<Entity> consumer1 = SpawnEntityFunction.decorate(this.compositeFunction, consumer, context);
+            int limit = this.rolls.getInt(context) + Mth.floor(this.bonusRolls.getFloat(context) * context.getLuck());
+
+            for (int i = 0; i < limit; ++i) {
+                this.addRandomEntities(consumer1.andThen(context.getLevel()::addFreshEntity), context);
+            }
+        }
     }
 
     public static Builder spawnPool() {

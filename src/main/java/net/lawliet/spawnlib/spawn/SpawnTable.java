@@ -14,7 +14,6 @@ import net.minecraft.resources.RegistryFileCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.Validatable;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -30,9 +29,10 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
+import java.util.function.Consumer;
 
 public class SpawnTable implements Validatable {
-    private static final Logger LOGGER = LogUtils.getLogger();
+    public static final Logger LOGGER = LogUtils.getLogger();
     public static final Codec<ResourceKey<SpawnTable>> KEY_CODEC = ResourceKey.codec(SpawnTableRegistries.Keys.SPAWN_TABLES);
     public static final ContextKeySet DEFAULT_PARAM_SET = LootContextParamSets.ALL_PARAMS;
     public static final long RANDOMIZE_SEED = 0L;
@@ -50,7 +50,7 @@ public class SpawnTable implements Validatable {
     private final Optional<Identifier> randomSequence;
     private final List<SpawnPool> pools;
     private final List<SpawnEntityFunction> functions;
-    private final BiFunction<Entity, LootContext, Entity> compositeFunction;
+    private final BiFunction<Entity, SpawnContext, Entity> compositeFunction;
     private boolean isFrozen = false;
     private Identifier spawnTableId;
 
@@ -146,6 +146,14 @@ public class SpawnTable implements Validatable {
             throw new RuntimeException("Attempted to add a duplicate pool to spawn table: " + pool.getName());
         } else {
             this.pools.add(pool);
+        }
+    }
+
+    public void getRandomEntityRaw(SpawnContext context, Consumer<Entity> output) {
+        Consumer<Entity> consumer = SpawnEntityFunction.decorate(this.compositeFunction, output, context);
+
+        for(SpawnPool pool: this.pools) {
+            pool.addRandomEntities(consumer, context);
         }
     }
 
